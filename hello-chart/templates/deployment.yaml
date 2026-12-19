@@ -5,7 +5,7 @@ metadata:
   name: {{ .Release.Name }}-deployment
 
 spec:
-  replicas: {{ .values.replicaCount }}
+  replicas: {{ .Values.replicaCount }}
 
   selector:
     matchLabels:
@@ -20,24 +20,24 @@ spec:
       containers:
         - name: hello-app
 
-          image: "{{ .values.image.repository }}:{{ .values.image.tag }}"
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
 
-          imagePullPolicy: {{ .values.image.pullPolicy }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
 
           ports:
-            - containerPort: {{ .values.containerPort }}
+            - containerPort: {{ .Values.containerPort }}
               protocol: TCP
 
           env:
             - name: PORT
-              value: "{{ .values.containerPort }}"
+              value: "{{ .Values.containerPort }}"
 
           livenessProbe:
             httpGet:
               path: /health
-              port: {{ .values.containerPort }}
+              port: {{ .Values.containerPort }}
 
           readinessProbe:
             httpGet:
               path: /health
-              port: {{ .values.containerPort }}
+              port: {{ .Values.containerPort }}
