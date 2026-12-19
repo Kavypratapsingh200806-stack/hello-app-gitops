@@ -5,15 +5,15 @@ metadata:
   name: {{ .Release.Name }}-service
 
 spec:
-  type: {{ .Values.service.type }}
+  type: {{ .values.service.type }}
 
   selector:
     app: {{ .Release.Name }}
 
   ports:
-    - port: {{ .Values.service.port }}
-      targetPort: {{ .Values.containerPort }}
+    - port: {{ .values.service.port }}
+      targetPort: {{ .values.containerPort }}
       protocol: TCP
-      {{- if eq .Values.service.type "NodePort" }}
-      nodePort: {{ .Values.service.nodePort }}
+      {{- if eq .values.service.type "NodePort" }}
+      nodePort: {{ .values.service.nodePort }}
       {{- end }}
